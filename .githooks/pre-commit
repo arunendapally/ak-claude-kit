@@ -1,0 +1,18 @@
+#!/bin/sh
+# Refuse a commit whose added lines contain any term from .githooks/blocklist.local.
+# The blocklist is gitignored so the personal terms never reach the repo.
+# One term per line; lines starting with # are ignored. Matching ignores case.
+
+list="$(git rev-parse --show-toplevel)/.githooks/blocklist.local"
+[ -f "$list" ] || { echo "pre-commit: $list missing, add it before committing" >&2; exit 1; }
+
+terms=$(grep -v '^\s*#' "$list" | grep -v '^\s*$')
+[ -n "$terms" ] || exit 0
+
+hits=$(git diff --cached -U0 --no-color | grep '^+' | grep -v '^+++' | grep -i -F "$(printf '%s\n' "$terms")")
+
+if [ -n "$hits" ]; then
+  echo "pre-commit: blocked, staged lines contain a blocklisted term:" >&2
+  echo "$hits" >&2
+  exit 1
+fi

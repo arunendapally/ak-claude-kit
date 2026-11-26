@@ -1,0 +1,56 @@
+# ak-claude-kit
+
+Shared Claude instructions (`CLAUDE.md`) and skills.
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `CLAUDE.md` | Global behavioral guidelines for Claude |
+| `skills/prompt-optimizer` | Rewrites a rough prompt so it works on the first try |
+| `skills/pending-work-sweep` | Sweeps issues, PRs, branches, worktrees and todos for pending work |
+| `skills/todo-keeper` | Keeps Todoist as the single to-do list across projects |
+| `skills/wiki-capture` | Appends durable facts to a personal OpenWiki |
+| `skills/wiki-maintain` | Monthly maintenance cycle for that wiki |
+
+Some skills assume a particular setup. Adjust before use:
+- `wiki-capture` and `wiki-maintain`: replace `<WIKI_PATH>` and `<wiki-folder>` with your OpenWiki repo path and folder name.
+- `todo-keeper`: describes one Todoist layout (projects, stream labels, board columns). Change it to match yours.
+
+## Install
+
+### Claude Code
+
+Copy the CLAUDE.md to your user config, and each skill folder to your skills folder:
+
+```powershell
+Copy-Item CLAUDE.md "$HOME\.claude\CLAUDE.md"
+Copy-Item -Recurse skills\* "$HOME\.claude\skills\"
+```
+
+On macOS or Linux:
+
+```sh
+cp CLAUDE.md ~/.claude/CLAUDE.md
+cp -r skills/* ~/.claude/skills/
+```
+
+Copying CLAUDE.md overwrites your existing one. Merge by hand if you already have one.
+
+### Claude.ai / desktop app
+
+Zip a skill folder (the folder itself, with `SKILL.md` at its root) and upload it under Settings > Capabilities > Skills. Paste CLAUDE.md content into your profile preferences or a project's instructions.
+
+## Contributing
+
+Each skill is a folder with a `SKILL.md` that has `name` and `description` frontmatter. Add a row to the table above when you add one.
+
+### Leak guard
+
+A pre-commit hook refuses any commit that adds a term from `.githooks/blocklist.local` (names, emails, local paths). The list is gitignored, so it stays on your machine. After cloning:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Then create `.githooks/blocklist.local` with one term per line. The hook refuses to commit until the file exists.
