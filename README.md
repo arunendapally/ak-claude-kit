@@ -12,6 +12,7 @@ Shared Claude instructions (`CLAUDE.md`) and skills.
 | `skills/todo-keeper` | Keeps Todoist as the single to-do list across projects |
 | `skills/wiki-capture` | Appends durable facts to a personal OpenWiki |
 | `skills/wiki-maintain` | Monthly maintenance cycle for that wiki |
+| `skills/linkedin-post` | Plans, reviews and drafts a LinkedIn post or carousel, unpublished |
 
 Some skills assume a particular setup. Adjust before use:
 - `wiki-capture` and `wiki-maintain`: replace `<WIKI_PATH>` and `<wiki-folder>` with your OpenWiki repo path and folder name.
