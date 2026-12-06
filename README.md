@@ -8,7 +8,7 @@ Shared Claude instructions (`CLAUDE.md`) and skills.
 |---|---|
 | `CLAUDE.md` | Global behavioral guidelines for Claude |
 | `skills/prompt-optimizer` | Rewrites a rough prompt so it works on the first try |
-| `skills/pending-work-sweep` | Sweeps issues, PRs, branches, worktrees and todos for pending work |
+| `skills/pending-work-sweep` | Sweeps issues, PRs, branches, worktrees, CI, production drift and todos for pending work, then works or ships it |
 | `skills/todo-keeper` | Keeps Todoist as the single to-do list across projects |
 | `skills/wiki-capture` | Appends durable facts to a personal OpenWiki |
 | `skills/wiki-maintain` | Monthly maintenance cycle for that wiki |
