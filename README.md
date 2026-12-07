@@ -22,7 +22,13 @@ Some skills assume a particular setup. Adjust before use:
 
 ### Claude Code
 
-Copy the CLAUDE.md to your user config, and each skill folder to your skills folder:
+Install the skills as a plugin from this repo's marketplace:
+
+```
+/plugin install ak-kit --marketplace <owner>/ak-claude-kit
+```
+
+Or copy the CLAUDE.md to your user config, and each skill folder to your skills folder:
 
 ```powershell
 Copy-Item CLAUDE.md "$HOME\.claude\CLAUDE.md"
@@ -40,7 +46,7 @@ Copying CLAUDE.md overwrites your existing one. Merge by hand if you already hav
 
 ### Claude.ai / desktop app
 
-Zip a skill folder (the folder itself, with `SKILL.md` at its root) and upload it under Settings > Capabilities > Skills. Paste CLAUDE.md content into your profile preferences or a project's instructions.
+Add the marketplace under Customize > Plugins > Add > Add marketplace (`<owner>/ak-claude-kit`, the GitHub owner/repo you cloned) and turn on `ak-kit`. Or zip a skill folder (the folder itself, with `SKILL.md` at its root) and upload it under Settings > Capabilities > Skills. Paste CLAUDE.md content into your profile preferences or a project's instructions.
 
 ## Contributing
 
