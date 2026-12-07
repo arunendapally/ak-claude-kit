@@ -1,7 +1,7 @@
 {
   "name": "ak-kit",
   "description": "The kit's skills as one plugin.",
-  "owner": { "name": "ak-claude-kit maintainers" },
+  "owner": { "name": "Arun Endapally" },
   "plugins": [
     {
       "name": "ak-kit",
