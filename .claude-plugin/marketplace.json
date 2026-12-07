@@ -1,0 +1,12 @@
+{
+  "name": "ak-kit",
+  "description": "The kit's skills as one plugin.",
+  "owner": { "name": "ak-claude-kit maintainers" },
+  "plugins": [
+    {
+      "name": "ak-kit",
+      "source": "./",
+      "description": "pending-work-sweep, todo-keeper, prompt-optimizer, linkedin-post, wiki-capture and wiki-maintain."
+    }
+  ]
+}
