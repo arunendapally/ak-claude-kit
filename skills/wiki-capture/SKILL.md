@@ -1,11 +1,15 @@
 ---
 name: wiki-capture
-description: "Append a durable fact about the user to their personal wiki at <WIKI_PATH>. Use at the end of a session that produced a decision, a stated preference, a hard-won constraint, a project state change, or a parked question."
+description: "Append a durable fact about the user to their personal wiki (path from the `Wiki:` line in their instructions). Use at the end of a session that produced a decision, a stated preference, a hard-won constraint, a project state change, or a parked question."
 ---
 
 # Capturing to the personal wiki
 
-The user keeps a personal wiki at `<WIKI_PATH>` (OpenWiki, code mode).
+The user keeps a personal wiki (OpenWiki, code mode).
+The wiki's path is the `Wiki:` line in the user's instructions (CLAUDE.md in Claude Code,
+profile preferences in chat and Cowork). If there is none, ask for the path once.
+`<wiki-folder>` below is that path's last folder name. In Claude Code, run in the path itself,
+not under `$HOME/mnt`.
 `captures/` is its append-only source of truth; `openwiki/` is generated from it and must
 never be hand-edited.
 

@@ -1,11 +1,15 @@
 ---
 name: "wiki-maintain"
-description: "Run the monthly maintenance cycle on the user's personal wiki at <WIKI_PATH> — harvest new facts into captures, audit the generated wiki for contradicted and expired pages, keep the repo clean. Use when asked to maintain, refresh, or update the wiki."
+description: "Run the monthly maintenance cycle on the user's personal wiki (path from the `Wiki:` line in their instructions) — harvest new facts into captures, audit the generated wiki for contradicted and expired pages, keep the repo clean. Use when asked to maintain, refresh, or update the wiki."
 ---
 
 # Maintaining the personal wiki
 
-The wiki lives at `<WIKI_PATH>`, mounted at `$HOME/mnt/<wiki-folder>`.
+The wiki is mounted at `$HOME/mnt/<wiki-folder>`.
+The wiki's path is the `Wiki:` line in the user's instructions (CLAUDE.md in Claude Code,
+profile preferences in chat and Cowork). If there is none, ask for the path once.
+`<wiki-folder>` below is that path's last folder name. In Claude Code, run in the path itself,
+not under `$HOME/mnt`.
 Run everything with `device_bash` — the repo is on the user's machine, not in the container.
 
 Its shape: `captures/` (append-only source of truth) + `sources/` → `openwiki/`

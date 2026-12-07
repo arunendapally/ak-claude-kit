@@ -15,7 +15,7 @@ Shared Claude instructions (`CLAUDE.md`) and skills.
 | `skills/linkedin-post` | Plans, reviews and drafts a LinkedIn post or carousel, unpublished |
 
 Some skills assume a particular setup. Adjust before use:
-- `wiki-capture` and `wiki-maintain`: replace `<WIKI_PATH>` and `<wiki-folder>` with your OpenWiki repo path and folder name.
+- `wiki-capture` and `wiki-maintain`: add a line `Wiki: <path to your OpenWiki repo>` to your CLAUDE.md (Claude Code) and to your profile preferences (chat, Cowork).
 - `todo-keeper`: describes one Todoist layout (projects, stream labels, board columns). Change it to match yours.
 
 ## Install
