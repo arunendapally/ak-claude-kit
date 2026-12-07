@@ -76,3 +76,5 @@ Merge duplicates that show up in more than one source into one row. Before filin
 
 ## Close the loop
 Whatever is still open after the sweep goes to Todoist through the todo-keeper skill. Check for duplicates first, comment on existing tasks rather than adding near-duplicates, use one subtask per step, and create labels as needed. Finish with one line saying what was done, what was added to Todoist, and what's waiting on the user.
+
+Under a `/goal`, the check reads only the transcript. Steps only the user can do (their logins, uploads, deletes, approvals) are not part of the goal: listed in Todoist counts as done. If the goal names one, say so once and give a reworded `/goal` line, then carry on. End with the evidence: PRs merged, CI runs green, deployed commit matching main, Todoist task ids.
