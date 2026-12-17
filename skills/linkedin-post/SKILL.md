@@ -42,7 +42,7 @@ Voice:
 Check credibility before style: technical accuracy, unsupported or exaggerated claims, missing context, contradictions (including between slides and caption), confidentiality, and whether it fairly represents what the user did. Challenge a weak claim; don't make it sound more impressive.
 
 Report findings in three groups, each with why it matters:
-- **MUST FIX:** factual errors, misleading claims, confidentiality risks, contradictions, grammar that changes meaning.
+- **MUST FIX:** factual errors, misleading claims, confidentiality risks, contradictions, important grammar issues.
 - **SHOULD FIX:** real gains in clarity, structure, readability or audience fit (repeated phrases, jargon a general reader won't know, steps that differ from slides).
 - **OPTIONAL:** subjective style. Mention briefly; don't rewrite for it.
 
