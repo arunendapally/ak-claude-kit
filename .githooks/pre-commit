@@ -3,6 +3,9 @@
 # The blocklist is gitignored so the personal terms never reach the repo.
 # One term per line; lines starting with # are ignored. Matching ignores case.
 
+# Also refuse a plugin change without a version bump and changelog entry.
+"$(git rev-parse --show-toplevel)/scripts/check-version.sh" --staged || exit 1
+
 list="$(git rev-parse --show-toplevel)/.githooks/blocklist.local"
 [ -f "$list" ] || { echo "pre-commit: $list missing, add it before committing" >&2; exit 1; }
 

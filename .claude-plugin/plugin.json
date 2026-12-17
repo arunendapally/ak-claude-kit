@@ -1,5 +1,6 @@
 {
   "name": "ak-kit",
+  "version": "1.1.0",
   "description": "Skills from the kit: pending-work-sweep, todo-keeper, prompt-optimizer, linkedin-post, wiki-capture and wiki-maintain.",
   "author": { "name": "Arun Endapally" }
 }
