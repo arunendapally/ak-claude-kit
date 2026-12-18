@@ -7,6 +7,7 @@ Shared Claude instructions (`CLAUDE.md`) and skills.
 | Path | What it is |
 |---|---|
 | `CLAUDE.md` | Global behavioral guidelines for Claude |
+| `CHANGELOG.md` | What changed in each plugin version |
 | `skills/prompt-optimizer` | Rewrites a rough prompt so it works on the first try |
 | `skills/pending-work-sweep` | Sweeps issues, PRs, branches, worktrees, CI, production drift and todos for pending work, then works or ships it |
 | `skills/todo-keeper` | Keeps Todoist as the single to-do list across projects |
@@ -51,6 +52,24 @@ Add the marketplace under Customize > Plugins > Add > Add marketplace (`<owner>/
 ## Contributing
 
 Each skill is a folder with a `SKILL.md` that has `name` and `description` frontmatter. Add a row to the table above when you add one.
+
+### Versioning
+
+The plugin follows [Semantic Versioning](https://semver.org). The version lives only in `.claude-plugin/plugin.json`, never in `marketplace.json`. Installed copies update only when that number changes, so a change pushed without a bump never reaches anyone.
+
+| Bump | When |
+|---|---|
+| Major (`2.0.0`) | A skill is removed or renamed, or its setup changes in a way users must act on (for example a new required line in CLAUDE.md). |
+| Minor (`1.2.0`) | A new skill, or a skill gains new behaviour. |
+| Patch (`1.1.1`) | Wording, fixes and clarifications that don't change what a skill does. |
+
+To release a change to a skill or to `plugin.json`:
+1. Raise `version` in `.claude-plugin/plugin.json`.
+2. Move the notes under `## [Unreleased]` in `CHANGELOG.md` to a new `## [x.y.z] - YYYY-MM-DD` section, and update the compare links at the bottom.
+3. Commit and open a PR. `scripts/check-version.sh` runs in the pre-commit hook and in CI, and fails if the version isn't higher or has no changelog section.
+4. Merge to `main`. CI tags the commit `ak-kit--v<version>` with `claude plugin tag` and publishes a GitHub release with that version's notes.
+
+Users get the update when they refresh the marketplace, or automatically if they turned on auto-update in `/plugin`.
 
 ### Leak guard
 
